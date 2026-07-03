@@ -1,0 +1,252 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { doctors } from "./data/doctors";
+
+export default function DoctorDetailsScreen() {
+  const { id } = useLocalSearchParams();
+
+  const doctor = doctors.find((d) => d.id === Number(id));
+  const [selectedMode, setSelectedMode] = useState("");
+
+  if (!doctor) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Text>Doctor not found.</Text>
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView
+      style={{
+        flex: 1,
+        backgroundColor: "#F5F7FA",
+      }}
+    >
+      {/* Header */}
+
+      <View
+        style={{
+          backgroundColor: "#E53935",
+          paddingTop: 60,
+          paddingBottom: 35,
+          alignItems: "center",
+        }}
+      >
+        <Text style={{ fontSize: 80 }}>
+          {doctor.image}
+        </Text>
+
+        <Text
+          style={{
+            color: "white",
+            fontSize: 28,
+            fontWeight: "bold",
+          }}
+        >
+          {doctor.name}
+        </Text>
+
+        <Text
+          style={{
+            color: "white",
+            fontSize: 17,
+            marginTop: 5,
+          }}
+        >
+          {doctor.specialty}
+        </Text>
+      </View>
+
+      {/* Information Card */}
+
+      <View
+        style={{
+          backgroundColor: "white",
+          margin: 20,
+          borderRadius: 20,
+          padding: 20,
+          elevation: 3,
+        }}
+      >
+        <Text>⭐ Rating : {doctor.rating}</Text>
+
+        <Text style={{ marginTop: 10 }}>
+          🎓 {doctor.qualification}
+        </Text>
+
+        <Text style={{ marginTop: 10 }}>
+          💼 {doctor.experience} Years Experience
+        </Text>
+
+        <Text style={{ marginTop: 10 }}>
+          🏥 {doctor.hospital}
+        </Text>
+
+        <Text style={{ marginTop: 10 }}>
+          📍 {doctor.distance}
+        </Text>
+
+        <Text style={{ marginTop: 10 }}>
+          💰 Consultation Fee ₹{doctor.fee}
+        </Text>
+
+        <Text style={{ marginTop: 10 }}>
+          🗣 Languages : {doctor.language.join(", ")}
+        </Text>
+      </View>
+
+      <Text
+        style={{
+          marginLeft: 20,
+          fontWeight: "bold",
+          fontSize: 22,
+          marginBottom: 15,
+        }}
+      >
+        Consultation Modes
+      </Text>
+       
+      <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-evenly",
+            marginBottom: 25,
+          }}
+        >
+
+      <TouchableOpacity
+        onPress={() => setSelectedMode("Video")}
+          style={[
+            modeCard,
+            selectedMode === "Video" && {
+              borderWidth: 2,
+              borderColor: "#E53935",
+              backgroundColor: "#FFECEC",
+            },
+          ]}
+      >
+    <Text style={modeIcon}>📹</Text>
+    <Text>Video</Text>
+    <Text style={{ color: "#E53935" }}>₹499</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    onPress={() => setSelectedMode("Voice")}
+    style={[
+      modeCard,
+      selectedMode === "Voice" && {
+        borderWidth: 2,
+        borderColor: "#E53935",
+        backgroundColor: "#FFECEC",
+      },
+    ]}
+  >
+    <Text style={modeIcon}>📞</Text>
+    <Text>Voice</Text>
+    <Text style={{ color: "#E53935" }}>₹299</Text>
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    onPress={() => setSelectedMode("Chat")}
+    style={[
+      modeCard,
+      selectedMode === "Chat" && {
+        borderWidth: 2,
+        borderColor: "#E53935",
+        backgroundColor: "#FFECEC",
+      },
+    ]}
+  >
+    <Text style={modeIcon}>💬</Text>
+    <Text>Chat</Text>
+    <Text style={{ color: "#E53935" }}>₹199</Text>
+  </TouchableOpacity>
+</View>
+
+{/* Selected Consultation Mode */}
+
+{selectedMode !== "" && (
+  <View
+    style={{
+      backgroundColor: "#E8F5E9",
+      marginHorizontal: 20,
+      padding: 15,
+      borderRadius: 15,
+      marginBottom: 20,
+      borderWidth: 1,
+      borderColor: "#4CAF50",
+    }}
+  >
+    <Text
+      style={{
+        fontSize: 18,
+        fontWeight: "bold",
+        color: "#2E7D32",
+      }}
+    >
+      ✅ Selected Consultation Mode
+    </Text>
+
+    <Text
+      style={{
+        marginTop: 8,
+        fontSize: 17,
+        fontWeight: "600",
+      }}
+    >
+      {selectedMode}
+    </Text>
+  </View>
+)}
+      {/* Book Button */}
+
+      <TouchableOpacity
+  disabled={!selectedMode}
+  onPress={() => {
+    router.push({
+      pathname: "/book-appointment",
+      params: {
+        id: doctor.id.toString(),
+        mode: selectedMode,
+      },
+    });
+  }}
+
+  style={{
+    backgroundColor: selectedMode ? "#E53935" : "#BDBDBD",
+    marginHorizontal: 20,
+    padding: 18,
+    borderRadius: 15,
+    alignItems: "center",
+    marginBottom: 40,
+  }}
+>
+        <Text
+          style={{
+            color: "white",
+            fontWeight: "bold",
+            fontSize: 20,
+          }}
+        >
+          📅 Book Appointment
+        </Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const modeCard = {
+  backgroundColor: "white",
+  width: "28%" as const,
+  alignItems: "center" as const,
+  paddingVertical: 20,
+  borderRadius: 18,
+  elevation: 3,
+};
+
+const modeIcon = {
+  fontSize: 30,
+  marginBottom: 8,
+};
