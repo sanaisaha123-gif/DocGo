@@ -1,17 +1,20 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  Alert,
+  Alert, Image, Keyboard,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
+import { doctors } from "./data/doctors";
 
 export default function OnlineConsultScreen() {
   const [search, setSearch] = useState("");
   const [symptom, setSymptom] = useState("");
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  console.log("Recent Searches State:", recentSearches);
 
   const consultationTypes = [
     {
@@ -51,18 +54,62 @@ export default function OnlineConsultScreen() {
       route: "/optometry",
     },
   ];
+   
+ const keyword = search.trim().toLowerCase();
 
-  const filtered = consultationTypes.filter((item) =>
-    item.title.toLowerCase().includes(search.toLowerCase())
-  );
-
+const filteredDoctors = doctors.filter((doctor) => {
   return (
-    <ScrollView
+    doctor.name.toLowerCase().includes(keyword) ||
+    doctor.specialty.toLowerCase().includes(keyword) ||
+
+    (keyword.includes("heart") &&
+      doctor.specialty === "Cardiologist") ||
+
+    (keyword.includes("chest") &&
+      doctor.specialty === "Cardiologist") ||
+
+    (keyword.includes("cardio") &&
+      doctor.specialty === "Cardiologist") ||
+
+    (keyword.includes("skin") &&
+      doctor.specialty === "Dermatologist") ||
+
+    (keyword.includes("allergy") &&
+      doctor.specialty === "Dermatologist") ||
+
+    (keyword.includes("eye") &&
+      doctor.specialty === "Optometrist") ||
+
+    (keyword.includes("vision") &&
+      doctor.specialty === "Optometrist") ||
+
+    (keyword.includes("tooth") &&
+      doctor.specialty === "Dentist") ||
+
+    (keyword.includes("dental") &&
+      doctor.specialty === "Dentist") ||
+
+    (keyword.includes("fever") &&
+      doctor.specialty === "General Physician")
+  );
+});
+
+const filteredConsultation: typeof consultationTypes = consultationTypes.filter(
+  (item) =>
+    item.title.toLowerCase().includes(keyword) ||
+    item.subtitle.toLowerCase().includes(keyword)
+);
+
+    return (
+      <ScrollView
       style={{
         flex: 1,
         backgroundColor: "#f5f5f5",
       }}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
     >
+    
       {/* Header */}
 
       <View
@@ -129,56 +176,169 @@ export default function OnlineConsultScreen() {
             <Text style={{ fontSize: 24 }}>🎤</Text>
           </TouchableOpacity>
         </View>
-      </View>
+</View>
 
-      {/* Consultation Modes */}
+{search === "" && recentSearches.length > 0 && (
+  <View
+    style={{
+      backgroundColor: "white",
+      marginHorizontal: 20,
+      marginTop: -10,
+      borderRadius: 15,
+      padding: 15,
+      elevation: 4,
+    }}
+  >
+    <Text
+      style={{
+        fontWeight: "bold",
+        marginBottom: 10,
+        fontSize: 16,
+      }}
+    >
+      🕒 Recent Searches
+    </Text>
 
+    {recentSearches.map((item) => (
+      <TouchableOpacity
+        key={item}
+        onPress={() => setSearch(item)}
+        style={{
+          paddingVertical: 10,
+        }}
+      >
+        <Text style={{ fontSize: 17 }}>
+          🕒 {item}
+        </Text>
+      </TouchableOpacity>
+    ))}
+  </View>
+)}
+
+{search !== "" && (
+  <View
+    style={{
+      backgroundColor: "white",
+      marginHorizontal: 20,
+      marginTop: -10,
+      borderRadius: 15,
+      padding: 10,
+      elevation: 4,
+    }}
+  >
+    {filteredDoctors.map((doctor) => (
+      <TouchableOpacity
+        key={doctor.name}
+        style={{
+          paddingVertical: 12,
+          borderBottomWidth: 0.5,
+          borderColor: "#ddd",
+        }}
+        onPress={() => {
+          setRecentSearches((prev) => {
+            const updated = [
+              doctor.specialty,
+              ...prev.filter((item) => item !== doctor.specialty),
+            ].slice(0, 5);
+
+            console.log("Recent Searches:", updated);
+            return updated;
+            });
+
+          Keyboard.dismiss();
+          
+          router.push({
+            pathname: "/doctor-list",
+            params: {
+              specialty: doctor.specialty,            
+            },
+          });
+
+          setTimeout(() => {
+            setSearch("");  
+          }, 300);
+        }}
+      >
+        <View
+  style={{
+    flexDirection: "row",
+    alignItems: "center",
+  }}
+>
+  <Image
+    source={doctor.image}
+    style={{
+      width: 45,
+      height: 45,
+      borderRadius: 22.5,
+      marginRight: 12,
+    }}
+  />
+
+  <View>
+    <Text
+      style={{
+        fontSize: 18,
+        fontWeight: "bold",
+      }}
+    >
+      {doctor.name}
+    </Text>
+
+    <Text style={{ color: "gray" }}>
+      {doctor.specialty}
+    </Text>
+  </View>
+</View>
+
+      </TouchableOpacity>
+    ))}
+
+    {filteredConsultation.map((item) => (
+      <TouchableOpacity
+        key={item.title}
+        style={{ paddingVertical: 12 }}
+        onPress={() => {
+          Keyboard.dismiss();
+          
+          router.push(item.route as never)
+          setTimeout(() => {
+            setSearch("");
+          }, 300);
+        }}
+      >
+        <Text style={{ fontSize: 18 }}>
+          {item.icon} {item.title}
+        </Text>
+      </TouchableOpacity>
+    ))}
+
+    {filteredDoctors.length === 0 &&
+      filteredConsultation.length === 0 && (
+        <Text
+          style={{
+            textAlign: "center",
+            color: "gray",
+            padding: 20,
+          }}
+        >
+          No results found.
+        </Text>
+      )}
+  </View>
+)}
+
+  
       <Text
         style={{
           fontSize: 22,
           fontWeight: "bold",
-          margin: 20,
+          marginHorizontal: 20,
+          marginBottom: 15,
         }}
       >
-        Consultation Modes
+          ⭐ Top Doctors
       </Text>
-
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-evenly",
-          marginBottom: 25,
-        }}
-      >
-        <TouchableOpacity style={modeCard}>
-          <Text style={modeIcon}>📹</Text>
-          <Text style={modeTitle}>Video</Text>
-          <Text style={modeTime}>Available Now</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={modeCard}>
-          <Text style={modeIcon}>📞</Text>
-          <Text style={modeTitle}>Voice</Text>
-          <Text style={modeTime}>2 mins</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={modeCard}>
-          <Text style={modeIcon}>💬</Text>
-          <Text style={modeTitle}>Chat</Text>
-          <Text style={modeTime}>Instant</Text>
-        </TouchableOpacity>
-      </View>
-      <Text
-  style={{
-    fontSize: 22,
-    fontWeight: "bold",
-    marginHorizontal: 20,
-    marginBottom: 15,
-  }}
->
-  ⭐ Top Doctors
-</Text>
-
 <ScrollView
   horizontal
   showsHorizontalScrollIndicator={false}
@@ -187,70 +347,57 @@ export default function OnlineConsultScreen() {
     paddingBottom: 20,
   }}
 >
-  <TouchableOpacity
-    style={doctorCard}
-    onPress={() =>
-      router.push({
-        pathname: "/doctor-details",
-        params: {
-          name: "Dr. Amit Kumar",
-          specialty: "Cardiologist",
-        },
-      })
-    }
-  >
-    <Text style={doctorImage}>👨‍⚕️</Text>
+  {doctors.map((doctor) => (
+    <TouchableOpacity
+      key={doctor.id}
+      style={doctorCard}
+      onPress={() =>
+        router.push({
+          pathname: "/doctor-details",
+          params: {
+            id: doctor.id.toString(),
+          },
+        })
+      }
+    >
+      <Image
+        source={doctor.image}
+        style={{
+          width: 70,
+          height: 70,
+          borderRadius: 35,
+          marginBottom: 10,
+        }}
+      />
 
-    <Text style={doctorName}>Dr. Amit Kumar</Text>
+      <Text style={doctorName}>{doctor.name}</Text>
 
-    <Text style={doctorSpeciality}>Cardiologist</Text>
-
-    <Text style={doctorRating}>⭐ 4.9</Text>
-
-    <Text style={doctorFee}>₹500 Consultation</Text>
-
-    <View style={onlineBadge}>
-      <Text style={{ color: "white", fontSize: 12 }}>
-        Available in 2 mins
+      <Text style={doctorSpeciality}>
+        {doctor.specialty}
       </Text>
-    </View>
-  </TouchableOpacity>
 
-  <TouchableOpacity style={doctorCard}>
-    <Text style={doctorImage}>👩‍⚕️</Text>
-
-    <Text style={doctorName}>Dr. Priya Roy</Text>
-
-    <Text style={doctorSpeciality}>Dermatologist</Text>
-
-    <Text style={doctorRating}>⭐ 4.8</Text>
-
-    <Text style={doctorFee}>₹600 Consultation</Text>
-
-    <View style={onlineBadge}>
-      <Text style={{ color: "white", fontSize: 12 }}>
-        Online
+      <Text style={doctorRating}>
+        ⭐ {doctor.rating}
       </Text>
-    </View>
-  </TouchableOpacity>
 
-  <TouchableOpacity style={doctorCard}>
-    <Text style={doctorImage}>👨‍⚕️</Text>
-
-    <Text style={doctorName}>Dr. Rahul Das</Text>
-
-    <Text style={doctorSpeciality}>ENT Specialist</Text>
-
-    <Text style={doctorRating}>⭐ 4.7</Text>
-
-    <Text style={doctorFee}>₹450 Consultation</Text>
-
-    <View style={onlineBadge}>
-      <Text style={{ color: "white", fontSize: 12 }}>
-        Video Available
+      <Text style={doctorFee}>
+        ₹{doctor.fee} Consultation
       </Text>
-    </View>
-  </TouchableOpacity>
+
+      <View style={onlineBadge}>
+        <Text
+          style={{
+            color: "white",
+            fontSize: 12,
+          }}
+        >
+          {doctor.available
+            ? "Available Now"
+            : "Offline"}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  ))}
 </ScrollView>
 
 <Text
@@ -403,39 +550,41 @@ export default function OnlineConsultScreen() {
 
       {/* Consultation Types */}
 
-      <Text
-        style={{
-          fontSize: 22,
-          fontWeight: "bold",
-          marginHorizontal: 20,
-          marginBottom: 15,
-        }}
-      >
-        Consultation Type
-      </Text>
+      {search === "" && (
+        <>
+        <Text
+          style={{
+            fontSize: 22,
+            fontWeight: "bold",
+            marginHorizontal: 20,
+            marginBottom: 15,
+          }}
+        >
+          Consultation Type
+        </Text>
 
-      <View
-        style={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          justifyContent: "space-evenly",
-          marginBottom: 30,
-        }}
-      >
-        {filtered.length > 0 ? (
-          filtered.map((item) => (
-            <TouchableOpacity
-              key={item.title}
-              style={card}
-              onPress={() => router.push(item.route as any)}
-            >
-              <Text style={icon}>{item.icon}</Text>
+        <View
+          style={{
+            flexDirection: "row",
+            flexWrap: "wrap",
+            justifyContent: "space-evenly",
+            marginBottom: 30,
+          }}
+         >
+      {filteredConsultation.length > 0 ? (
+        filteredConsultation.map((item) => (
+          <TouchableOpacity
+            key={item.title}
+            style={card}
+            onPress={() => router.push(item.route as any)}
+          >
+            <Text style={icon}>{item.icon}</Text>
 
-              <Text style={title}>{item.title}</Text>
+            <Text style={title}>{item.title}</Text>
 
-              <Text style={subtitle}>{item.subtitle}</Text>
+            <Text style={subtitle}>{item.subtitle}</Text>
 
-              <Text style={consultButton}>Consult →</Text>
+            <Text style={consultButton}>Consult →</Text>
             </TouchableOpacity>
           ))
         ) : (
@@ -449,7 +598,10 @@ export default function OnlineConsultScreen() {
             No consultation type found.
           </Text>
         )}
-      </View>
+        </View>
+      </>
+      )}
+
     </ScrollView>
   );
 }
@@ -492,33 +644,6 @@ const consultButton = {
   marginTop: 10,
 };
 
-const modeCard = {
-  backgroundColor: "white",
-  width: "30%" as const,
-  borderRadius: 15,
-  paddingVertical: 18,
-  alignItems: "center" as const,
-  shadowColor: "#000",
-  shadowOpacity: 0.08,
-  shadowRadius: 4,
-  elevation: 3,
-};
-
-const modeIcon = {
-  fontSize: 30,
-};
-
-const modeTitle = {
-  fontWeight: "bold" as const,
-  marginTop: 8,
-};
-
-const modeTime = {
-  color: "#e53935",
-  marginTop: 5,
-  fontSize: 12,
-};
-
 const doctorCard = {
   backgroundColor: "white",
   width: 180,
@@ -532,9 +657,6 @@ const doctorCard = {
   elevation: 4,
 };
 
-const doctorImage = {
-  fontSize: 55,
-};
 
 const doctorName = {
   fontWeight: "bold" as const,

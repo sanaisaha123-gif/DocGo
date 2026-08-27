@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
+  Image,
   ScrollView,
   Text,
   TextInput,
@@ -102,15 +103,43 @@ export default function DoctorListScreen() {
         marginBottom: 18,
       }}
     >
-      <Text
+      <View
         style={{
-          fontSize: 20,
-          fontWeight: "bold",
+          flexDirection: "row",
+          alignItems: "center",
+          marginBottom: 12,
         }}
       >
-        {doctor.image} {doctor.name}
-      </Text>
+        <Image
+          source={doctor.image}
+          style={{
+            width: 70,
+            height: 70,
+            borderRadius: 35,
+            marginRight: 15,
+          }}
+        />
 
+        <View style={{ flex: 1 }}>
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "bold",
+            }}
+          >
+            {doctor.name}
+          </Text>
+
+          <Text
+            style={{
+              color: "#666",
+              marginTop: 3,
+            }}
+          >
+            {doctor.specialty}
+          </Text>
+        </View>
+      </View>
       <Text>{doctor.qualification}</Text>
 
       <Text>🏥 {doctor.hospital}</Text>

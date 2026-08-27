@@ -12,7 +12,6 @@ export default function SearchBar({
   onChangeText,
   placeholder,
 }: Props) {
-    const [search, setSearch] = useState("");
   return (
     <View
       style={{

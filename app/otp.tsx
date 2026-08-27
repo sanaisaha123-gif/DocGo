@@ -7,9 +7,11 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useUser } from "./context/UserContext";
 
 export default function OtpScreen() {
   const [otp, setOtp] = useState("");
+  const { user } = useUser();
 
   return (
     <View
@@ -67,7 +69,34 @@ export default function OtpScreen() {
             return;
           }
 
-          router.push("/profile-setup");
+          switch (user.currentRole) {
+            case "doctor":
+              router.replace("/doctor-registration");
+              break;
+
+            case "hospital":
+              router.replace("/hospital-registration");
+            break;
+
+            case "pharmacy":
+              router.replace("/pharmacy-registration");
+            break;
+
+            case "lab":
+              router.replace("/lab-registration");
+            break;
+
+            case "ambulance":
+              router.replace("/ambulance-registration");
+            break;
+
+            case "admin":
+              router.replace("/admin-login");
+            break;
+
+            default:
+              router.replace("/profile-setup");
+          }
         }}
         style={{
           backgroundColor: "#e53935",

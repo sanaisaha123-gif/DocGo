@@ -1,7 +1,15 @@
+import Adari from "../../assets/images/doctors/adari.png";
+import Ahana from "../../assets/images/doctors/ahana.png";
+import Debajyoti from "../../assets/images/doctors/debajyoti.png";
+import Nisha from "../../assets/images/doctors/nisha.png";
+import Raja from "../../assets/images/doctors/raja.png";
+import Sanai from "../../assets/images/doctors/sanai.png";
+import Shreya from "../../assets/images/doctors/shreya.png";
+import Subhadra from "../../assets/images/doctors/subhadra.png";
 export const doctors = [
   {
     id: 1,
-    name: "Dr. Amit Kumar",
+    name: "Dr. Nisha Das",
     specialty: "Cardiologist",
     qualification: "MBBS, MD (Cardiology)",
     hospital: "Apollo Hospital",
@@ -11,12 +19,12 @@ export const doctors = [
     distance: "2.3 km",
     language: ["English", "Hindi", "Bengali"],
     available: true,
-    image: "👨‍⚕️",
+    image: Nisha,
   },
 
   {
     id: 2,
-    name: "Dr. Rahul Das",
+    name: "Dr. Sanai Das",
     specialty: "ENT Specialist",
     qualification: "MBBS, MS (ENT)",
     hospital: "Fortis Hospital",
@@ -26,12 +34,12 @@ export const doctors = [
     distance: "1.8 km",
     language: ["English", "Hindi"],
     available: true,
-    image: "👨‍⚕️",
+    image: Sanai,
   },
 
   {
     id: 3,
-    name: "Dr. Priya Roy",
+    name: "Dr. Debajyoti Dutta",
     specialty: "Dermatologist",
     qualification: "MBBS, MD (Skin)",
     hospital: "AMRI Hospital",
@@ -41,12 +49,12 @@ export const doctors = [
     distance: "3.2 km",
     language: ["English", "Bengali"],
     available: false,
-    image: "👩‍⚕️",
+    image: Debajyoti,
   },
 
   {
     id: 4,
-    name: "Dr. Sayan Ghosh",
+    name: "Dr. Raja Dutta",
     specialty: "Pediatrician",
     qualification: "MBBS, DCH",
     hospital: "Ruby Hospital",
@@ -56,12 +64,12 @@ export const doctors = [
     distance: "2 km",
     language: ["English", "Hindi", "Bengali"],
     available: true,
-    image: "👨‍⚕️",
+    image: Raja,
   },
 
   {
     id: 5,
-    name: "Dr. Neha Sharma",
+    name: "Dr. Adari Mondal",
     specialty: "Orthopedic",
     qualification: "MBBS, MS (Orthopedics)",
     hospital: "CMRI",
@@ -71,12 +79,12 @@ export const doctors = [
     distance: "5 km",
     language: ["English", "Hindi"],
     available: true,
-    image: "👩‍⚕️",
+    image: Adari,
   },
 
   {
   id: 6,
-  name: "Dr. Arjun Sen",
+  name: "Dr. Subhadra Saha",
   specialty: "General Physician",
   qualification: "MBBS, MD (General Medicine)",
   hospital: "Medica Hospital",
@@ -86,12 +94,12 @@ export const doctors = [
   distance: "2.5 km",
   language: ["English", "Hindi", "Bengali"],
   available: true,
-  image: "👨‍⚕️",
+  image: Subhadra,
 },
 
 {
   id: 7,
-  name: "Dr. Sneha Paul",
+  name: "Dr. Ahana Mondal",
   specialty: "Dentist",
   qualification: "BDS, MDS",
   hospital: "Smile Care Clinic",
@@ -101,12 +109,12 @@ export const doctors = [
   distance: "1.6 km",
   language: ["English", "Bengali"],
   available: true,
-  image: "👩‍⚕️",
+  image: Ahana,
 },
 
 {
   id: 8,
-  name: "Dr. Rajiv Bose",
+  name: "Dr. Shreya Mondal",
   specialty: "Optometrist",
   qualification: "B.Optom",
   hospital: "Vision Eye Centre",
@@ -115,7 +123,7 @@ export const doctors = [
   fee: 450,
   distance: "3 km",
   language: ["English", "Hindi"],
-  available: true,
-  image: "👨‍⚕️",
+  available: true, 
+  image: Shreya,
 },
 ];

@@ -1,17 +1,33 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
 import { doctors } from "./data/doctors";
 
 export default function DoctorDetailsScreen() {
   const { id } = useLocalSearchParams();
 
-  const doctor = doctors.find((d) => d.id === Number(id));
+  const doctor = doctors.find(
+    (d) => d.id === Number(id)
+  );
+
   const [selectedMode, setSelectedMode] = useState("");
 
   if (!doctor) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
         <Text>Doctor not found.</Text>
       </View>
     );
@@ -34,9 +50,15 @@ export default function DoctorDetailsScreen() {
           alignItems: "center",
         }}
       >
-        <Text style={{ fontSize: 80 }}>
-          {doctor.image}
-        </Text>
+        <Image
+          source={doctor.image}
+          style={{
+            width: 120,
+            height: 120,
+            borderRadius: 60,
+            marginBottom: 15,
+          }}
+        />
 
         <Text
           style={{
@@ -57,9 +79,19 @@ export default function DoctorDetailsScreen() {
         >
           {doctor.specialty}
         </Text>
-      </View>
 
-      {/* Information Card */}
+        <Text
+          style={{
+            color: "#A5D6A7",
+            marginTop: 8,
+            fontWeight: "bold",
+            fontSize: 16,
+          }}
+        >
+          🟢 Available Now
+        </Text>
+      </View>
+            {/* Information Card */}
 
       <View
         style={{
@@ -70,7 +102,14 @@ export default function DoctorDetailsScreen() {
           elevation: 3,
         }}
       >
-        <Text>⭐ Rating : {doctor.rating}</Text>
+        <Text
+          style={{
+            fontSize: 17,
+            fontWeight: "bold",
+          }}
+        >
+          ⭐ {doctor.rating} (2,340 Reviews)
+        </Text>
 
         <Text style={{ marginTop: 10 }}>
           🎓 {doctor.qualification}
@@ -93,9 +132,10 @@ export default function DoctorDetailsScreen() {
         </Text>
 
         <Text style={{ marginTop: 10 }}>
-          🗣 Languages : {doctor.language.join(", ")}
+          🗣 Languages: {doctor.language.join(", ")}
         </Text>
       </View>
+            {/* Consultation Modes */}
 
       <Text
         style={{
@@ -107,17 +147,16 @@ export default function DoctorDetailsScreen() {
       >
         Consultation Modes
       </Text>
-       
-      <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-evenly",
-            marginBottom: 25,
-          }}
-        >
 
-      <TouchableOpacity
-        onPress={() => setSelectedMode("Video")}
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-evenly",
+          marginBottom: 25,
+        }}
+      >
+        <TouchableOpacity
+          onPress={() => setSelectedMode("Video")}
           style={[
             modeCard,
             selectedMode === "Video" && {
@@ -126,103 +165,136 @@ export default function DoctorDetailsScreen() {
               backgroundColor: "#FFECEC",
             },
           ]}
+        >
+          <Text style={modeIcon}>📹</Text>
+          <Text>Video</Text>
+          <Text style={{ color: "#E53935" }}>₹499</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => setSelectedMode("Voice")}
+          style={[
+            modeCard,
+            selectedMode === "Voice" && {
+              borderWidth: 2,
+              borderColor: "#E53935",
+              backgroundColor: "#FFECEC",
+            },
+          ]}
+        >
+          <Text style={modeIcon}>📞</Text>
+          <Text>Voice</Text>
+          <Text style={{ color: "#E53935" }}>₹299</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => setSelectedMode("Chat")}
+          style={[
+            modeCard,
+            selectedMode === "Chat" && {
+              borderWidth: 2,
+              borderColor: "#E53935",
+              backgroundColor: "#FFECEC",
+            },
+          ]}
+        >
+          <Text style={modeIcon}>💬</Text>
+          <Text>Chat</Text>
+          <Text style={{ color: "#E53935" }}>₹199</Text>
+        </TouchableOpacity>
+      </View>
+            {/* About Doctor */}
+
+      <View
+        style={{
+          backgroundColor: "white",
+          marginHorizontal: 20,
+          marginBottom: 20,
+          padding: 20,
+          borderRadius: 20,
+          elevation: 3,
+        }}
       >
-    <Text style={modeIcon}>📹</Text>
-    <Text>Video</Text>
-    <Text style={{ color: "#E53935" }}>₹499</Text>
-  </TouchableOpacity>
+        <Text
+          style={{
+            fontSize: 20,
+            fontWeight: "bold",
+            marginBottom: 10,
+          }}
+        >
+          About Doctor
+        </Text>
 
-  <TouchableOpacity
-    onPress={() => setSelectedMode("Voice")}
-    style={[
-      modeCard,
-      selectedMode === "Voice" && {
-        borderWidth: 2,
-        borderColor: "#E53935",
-        backgroundColor: "#FFECEC",
-      },
-    ]}
-  >
-    <Text style={modeIcon}>📞</Text>
-    <Text>Voice</Text>
-    <Text style={{ color: "#E53935" }}>₹299</Text>
-  </TouchableOpacity>
+        <Text
+          style={{
+            color: "#555",
+            lineHeight: 24,
+            fontSize: 15,
+          }}
+        >
+          {doctor.name} is a highly experienced {doctor.specialty} with{" "}
+          {doctor.experience} years of experience. Dedicated to providing
+          compassionate and personalized healthcare to every patient.
+        </Text>
+      </View>
 
-  <TouchableOpacity
-    onPress={() => setSelectedMode("Chat")}
-    style={[
-      modeCard,
-      selectedMode === "Chat" && {
-        borderWidth: 2,
-        borderColor: "#E53935",
-        backgroundColor: "#FFECEC",
-      },
-    ]}
-  >
-    <Text style={modeIcon}>💬</Text>
-    <Text>Chat</Text>
-    <Text style={{ color: "#E53935" }}>₹199</Text>
-  </TouchableOpacity>
-</View>
+      {/* Selected Consultation Mode */}
 
-{/* Selected Consultation Mode */}
+      {selectedMode !== "" && (
+        <View
+          style={{
+            backgroundColor: "#E8F5E9",
+            marginHorizontal: 20,
+            padding: 15,
+            borderRadius: 15,
+            marginBottom: 20,
+            borderWidth: 1,
+            borderColor: "#4CAF50",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 18,
+              fontWeight: "bold",
+              color: "#2E7D32",
+            }}
+          >
+            ✅ Selected Consultation Mode
+          </Text>
 
-{selectedMode !== "" && (
-  <View
-    style={{
-      backgroundColor: "#E8F5E9",
-      marginHorizontal: 20,
-      padding: 15,
-      borderRadius: 15,
-      marginBottom: 20,
-      borderWidth: 1,
-      borderColor: "#4CAF50",
-    }}
-  >
-    <Text
-      style={{
-        fontSize: 18,
-        fontWeight: "bold",
-        color: "#2E7D32",
-      }}
-    >
-      ✅ Selected Consultation Mode
-    </Text>
-
-    <Text
-      style={{
-        marginTop: 8,
-        fontSize: 17,
-        fontWeight: "600",
-      }}
-    >
-      {selectedMode}
-    </Text>
-  </View>
-)}
-      {/* Book Button */}
+          <Text
+            style={{
+              marginTop: 8,
+              fontSize: 17,
+              fontWeight: "600",
+            }}
+          >
+            {selectedMode}
+          </Text>
+        </View>
+      )}
+            {/* Book Button */}
 
       <TouchableOpacity
-  disabled={!selectedMode}
-  onPress={() => {
-    router.push({
-      pathname: "/book-appointment",
-      params: {
-        id: doctor.id.toString(),
-        mode: selectedMode,
-      },
-    });
-  }}
-
-  style={{
-    backgroundColor: selectedMode ? "#E53935" : "#BDBDBD",
-    marginHorizontal: 20,
-    padding: 18,
-    borderRadius: 15,
-    alignItems: "center",
-    marginBottom: 40,
-  }}
->
+        disabled={!selectedMode}
+        onPress={() => {
+          router.push({
+            pathname: "/book-appointment",
+            params: {
+              id: doctor.id.toString(),
+              mode: selectedMode,
+            },
+          });
+        }}
+        style={{
+          backgroundColor: selectedMode ? "#E53935" : "#BDBDBD",
+          marginHorizontal: 20,
+          padding: 18,
+          borderRadius: 15,
+          alignItems: "center",
+          marginBottom: 40,
+        }}
+      >
         <Text
           style={{
             color: "white",
